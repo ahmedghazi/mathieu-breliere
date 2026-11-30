@@ -2,6 +2,7 @@ import React from "react";
 import { _linkResolver } from "../sanity-api/utils";
 import { ProjectData } from "../sanity-api/types";
 import next from "next";
+import Link from "next/link";
 
 type Props = {
   input?: ProjectData | null;
@@ -11,18 +12,18 @@ const ProjectPagination = ({ input }: Props) => {
     <ul className='project-pagination '>
       {input?.prev && (
         <li>
-          <a href={_linkResolver(input.prev)}>
+          <Link href={_linkResolver(input.prev)}>
             <span className='title'>({input.prev.title})</span>
             <span>Previous</span>
-          </a>
+          </Link>
         </li>
       )}
       {input?.next && (
         <li>
-          <a href={_linkResolver(input.next)}>
+          <Link href={_linkResolver(input.next)}>
             <span className='title'>({input.next.title})</span>
             <span>Next</span>
-          </a>
+          </Link>
         </li>
       )}
     </ul>

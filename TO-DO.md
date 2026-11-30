@@ -20,7 +20,7 @@ J’ai regardé Desktop d’abord, je te fais les commentaires par mail comme il
 2. Director of Photography sur la même ligne
 3. DOP disparaît en même temps que Mathieu Brelière descend vers sa position finale et qu’il y a un fade vers la Home
 
-- [ ] Bien caler la ligne à gauche des 3 onglets. Elle bouge légèrement d’une page à l’autre
+- [x] Bien caler la ligne à gauche des 3 onglets. Elle bouge légèrement d’une page à l’autre
 
 - [x] Peux-tu doubler les projets de la Home pour voir si l’équerre se place bien?
 

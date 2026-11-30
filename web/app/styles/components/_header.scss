@@ -58,6 +58,9 @@ header {
       }
     }
   }
+  .spacer {
+    pointer-events: none;
+  }
   @media all and (max-width: variables.$md) {
     pointer-events: none;
     position: fixed;

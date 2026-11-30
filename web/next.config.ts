@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
     dangerouslyAllowSVG: true,
     remotePatterns: [
       { hostname: "cdn.sanity.io" },
+      { hostname: "image.mux.com" },
       // { hostname: "source.unsplash.com" },
     ],
   },

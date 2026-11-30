@@ -6,6 +6,7 @@ import { PortableText } from "@portabletext/react";
 import portableTextComponents from "../sanity-api/portableTextComponents";
 import MuxPlayer from "./ui/mux-player";
 import ProjectPagination from "./ProjectPagination";
+import Image from "next/image";
 
 type Props = {
   input: ProjectData;
@@ -62,7 +63,6 @@ const ContentProject = ({ input }: Props) => {
               </div>
               <div className='media-controls hide-sb'>
                 <ul>
-                  {/* <li>{index}</li> */}
                   {input.media?.map((media, i) => (
                     <li
                       key={media._key}
@@ -71,10 +71,11 @@ const ContentProject = ({ input }: Props) => {
                       onMouseEnter={() => setIndex(i)}
                       aria-label={`View media ${i + 1}`}>
                       {media._type === "mediaVideo" ? (
-                        <img
+                        <Image
                           src={`https://image.mux.com/${media.video?.asset?.playbackId}/thumbnail.webp?time=0&width=264`}
                           alt={media.caption || input.title || ""}
                           width={132}
+                          height={74}
                         />
                       ) : (
                         <Figure

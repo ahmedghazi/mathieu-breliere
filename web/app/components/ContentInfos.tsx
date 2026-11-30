@@ -10,10 +10,11 @@ type Props = {
   input: InfosData;
 };
 const ContentInfos = ({ input }: Props) => {
-  const { isInfos } = usePageContext();
+  const { isInfos, setIsInfos } = usePageContext();
   const clients = input.clients || input.clientsAll || [];
   return (
     <div className={clsx("content--infos overlay", isInfos && "is-active")}>
+      <div className='backdrop' onClick={() => setIsInfos(false)}></div>
       <div className='md:grid  md:grid-cols-18 gap-0'>
         <div className='inner md:col-span-14'>
           <div className='grid grid-cols-10 md:grid-cols-14 gap-md md:gap-0'>

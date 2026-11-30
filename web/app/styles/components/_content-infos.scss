@@ -18,8 +18,7 @@
     opacity: 1;
     pointer-events: auto;
   }
-  &::before {
-    content: "";
+  .backdrop {
     position: fixed;
     top: 0;
     left: 0;
@@ -37,7 +36,8 @@
   .col {
     padding: var(--spacing-sm);
     &:nth-child(3) {
-      padding-left: 0;
+      // padding-left: 0;
+      padding-left: var(--spacing-xs);
     }
     &:nth-child(5) {
       padding-left: var(--spacing-xs);
