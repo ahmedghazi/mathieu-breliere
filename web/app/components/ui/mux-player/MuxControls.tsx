@@ -58,7 +58,7 @@ const MuxControls = ({
       </span> */}
 
       <button type='button' onClick={onToggleFullscreen}>
-        fullscreen
+        {video.isFullscreen ? "minimize" : "fullscreen"}
       </button>
     </div>
   );

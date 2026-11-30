@@ -44,7 +44,11 @@ export const PageContextProvider = (props: PageContextProps) => {
   const { children } = props;
   const pathname = usePathname();
   // console.log(pathname);
-  const [isInfos, setIsInfos] = useState<boolean>(false);
+  // infos is open only on the pathname where it was opened: derived during
+  // render, so it closes in the same commit as the navigation (no effect lag)
+  const [infosPathname, setInfosPathname] = useState<string | null>(null);
+  const isInfos = infosPathname === pathname;
+  const setIsInfos = (val: boolean) => setInfosPathname(val ? pathname : null);
   const [splashed, setSplashed] = useState<boolean>(false);
   const [tag, setTag] = useState<NavTag | null>(null);
   const settings = {
@@ -59,10 +63,6 @@ export const PageContextProvider = (props: PageContextProps) => {
       window.removeEventListener("resize", _format);
     };
   }, []);
-
-  useEffect(() => {
-    setIsInfos(false);
-  }, [pathname]);
 
   const _format = () => {
     // const wh = window.innerHeight;

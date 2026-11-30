@@ -45,6 +45,7 @@ export default defineType({
     defineField({
       name: 'clients',
       title: 'Clients',
+      description: 'Override la liste automatique des clients',
       type: 'array',
       of: [{type: 'reference', to: [{type: 'client'}]}],
       // group: 'editorial',

@@ -4,6 +4,7 @@ header {
   // padding-top: calc(var(--media-h) + var(--spacing-sm));
   padding-left: var(--spacing-sm);
   padding-right: var(--spacing-sm);
+  padding-inline: 0;
   z-index: 50;
   position: sticky;
   top: var(--spacing-sm);
@@ -11,10 +12,18 @@ header {
   display: flex;
   flex-direction: column;
   gap: var(--spacing-sm);
+  transition: all 0.3s;
   .spacer {
     height: var(--media-h);
     flex-shrink: 0;
   }
+  // .md\:grid-cols-8 > * {
+  //   padding-left: var(--spacing-sm);
+  // }
+  .site-name {
+    padding-left: var(--spacing-sm);
+  }
+
   nav {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -40,7 +49,6 @@ header {
     }
     .nav-tags {
       position: relative;
-
       button {
         color: var(--color-secondary);
         &:hover,
@@ -59,8 +67,8 @@ header {
     height: var(--app-h);
     // display: grid;
     // grid-template-columns: repeat(5, minmax(0, 1fr));
-    // padding-left: var(--spacing-sm);
-    // padding-right: var(--spacing-sm);
+    padding-left: var(--spacing-sm);
+    padding-right: var(--spacing-sm);
     display: flex;
     flex-direction: column;
     gap: var(--spacing-sm);
@@ -96,6 +104,7 @@ header {
     }
     .site-name {
       order: 2;
+      padding-left: 0;
       // line-height: 0.87;
       // transform: translateY(0.35em);
     }

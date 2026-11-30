@@ -5,6 +5,7 @@ import type { MuxPlayerRefAttributes } from "@mux/mux-player-react";
 import MuxPlayerLazy from "@mux/mux-player-react/lazy";
 import clsx from "clsx";
 import MuxControls from "./MuxControls";
+import "./_mux-player.scss";
 
 export type VideoState = {
   playing: boolean;
@@ -15,6 +16,7 @@ export type VideoState = {
   width: number;
   height: number;
   aspectRatio: string;
+  isFullscreen?: boolean;
 };
 
 type Props = {
@@ -94,6 +96,7 @@ const MuxPlayer = ({
       player.videoWidth && player.videoHeight
         ? `${player.videoWidth}/${player.videoHeight}`
         : "",
+    isFullscreen: !!document.fullscreenElement,
   });
 
   const _sync = () => {
@@ -133,10 +136,16 @@ const MuxPlayer = ({
     // fullscreen the wrapper, not the player, so the custom controls follow
     const wrapper = wrapperRef.current;
     if (!wrapper) return;
-    if (document.fullscreenElement) document.exitFullscreen();
-    else wrapper.requestFullscreen?.();
+    if (document.fullscreenElement) {
+      document.exitFullscreen().then(() => {
+        setVideo((prev) => ({ ...prev, isFullscreen: false }));
+      });
+    } else {
+      wrapper.requestFullscreen?.().then(() => {
+        setVideo((prev) => ({ ...prev, isFullscreen: true }));
+      });
+    }
   };
-
   return (
     <div
       ref={wrapperRef}

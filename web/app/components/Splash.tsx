@@ -61,7 +61,7 @@ const Splash = ({ siteName, baseline }: Props) => {
       onComplete: () => {
         setCompleted(true);
         // let the .is-completed fade out before unmounting
-        setTimeout(() => setSplashed(true), duration);
+        // setTimeout(() => setSplashed(true), duration);
       },
     })
       .addLabel("step1", 0)

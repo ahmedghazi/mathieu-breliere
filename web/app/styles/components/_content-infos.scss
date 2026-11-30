@@ -56,6 +56,9 @@
       column-gap: var(--spacing-sm);
     }
   }
+  .follow a {
+    color: var(--color-secondary);
+  }
 
   @media screen and (max-width: 768px) {
     right: var(--spacing-sm);

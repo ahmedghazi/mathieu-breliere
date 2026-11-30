@@ -35,7 +35,8 @@ const Nav = ({ navPrimary, navTags }: Props) => {
                   className={
                     pathname === _linkResolver(item.link) ? "is-active" : ""
                   }
-                  href={_linkResolver(item.link)}>
+                  href={_linkResolver(item.link)}
+                  onClick={() => setIsInfos(false)}>
                   <span>{item.label}</span>
                 </Link>
               )}

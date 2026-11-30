@@ -11,3 +11,32 @@
 - [x] home padding (projects)
 - [x] anime splash Mathieu 1, Director 2, centré y, Mathieu descend, Director disparait, fade vers la home
 - [x] mobile
+
+J’ai regardé Desktop d’abord, je te fais les commentaires par mail comme il n’y en a pas beaucoup :
+
+- [x] L’animation n’est pas comme je l’avais en tête, il faut qu’il y ait moins de mouvement :
+
+1. Mathieu Brelière (centré dans la hauteur et à gauche)
+2. Director of Photography sur la même ligne
+3. DOP disparaît en même temps que Mathieu Brelière descend vers sa position finale et qu’il y a un fade vers la Home
+
+- [ ] Bien caler la ligne à gauche des 3 onglets. Elle bouge légèrement d’une page à l’autre
+
+- [x] Peux-tu doubler les projets de la Home pour voir si l’équerre se place bien?
+
+- [x] Est-ce que le player s’affiche d’office comme actuellement ou ne le fait-on pas apparaître au Hover?
+
+- [x] Quand on est en fullscreen, « fullscreen » devient quel mot? « Minimized » ? « Back » ?
+
+- [x] Les mots liés dans Infos sont gris pour moi donc je mettrais Insta en gris je pense.
+
+- [x] Peux-tu simuler avec une assez longue liste de Clients comme sur le Figma?
+
+- [x] Quand on est sur Infos, on a du mal à revenir sur Selected ou Index, on doit cliquer plusieurs fois sur mon ordi?
+
+- [ ] Pour cette page Info, c’est mieux sur fond blanc. Je me demande s’il ne faut pas animer légèrement l’apparition des infos de façon plus graduelle.
+- - tu as quoi en tête pour l'animation?
+
+Je regarderai le Mobile quand c’est fini sur Desktop.
+
+- - tu peux regarder

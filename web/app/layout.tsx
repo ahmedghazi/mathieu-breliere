@@ -32,11 +32,11 @@ export default async function RootLayout({
   return (
     <html lang='fr'>
       <head>
-        <style
+        {/* <style
           dangerouslySetInnerHTML={{
             __html: "html:has(.splash){background:#000}",
           }}
-        />
+        /> */}
       </head>
       <body data-theme='theme-xyz'>
         <LocaleContextProvider>

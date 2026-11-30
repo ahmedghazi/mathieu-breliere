@@ -41,80 +41,82 @@ const ContentProject = ({ input }: Props) => {
       <div className='txt'>
         <div className='spacer'></div>
         <div className='body'>
-          <div className='content__header'>
-            <div className='b-l'>
-              <h1>{input.title}</h1>
-            </div>
-            <details>
-              <summary>Credits</summary>
-              <div className='text'>
-                <PortableText
-                  value={input.credits}
-                  components={portableTextComponents}
-                />
+          <div className='grid grid-cols-3 md:grid-cols-12 gap-sm'>
+            <div className='content__header col-span-2 md:col-span-7'>
+              <div className='b-l'>
+                <h1>{input.title}</h1>
               </div>
-            </details>
-          </div>
-          <div className='content__nav'>
-            <div className='hidden-sm'>
-              <ProjectPagination input={input} />
+              <details>
+                <summary>Credits</summary>
+                <div className='text hide-sb'>
+                  <PortableText
+                    value={input.credits}
+                    components={portableTextComponents}
+                  />
+                </div>
+              </details>
             </div>
-            <div className='media-controls hide-sb'>
-              <ul>
-                {/* <li>{index}</li> */}
-                {input.media?.map((media, i) => (
-                  <li
-                    key={media._key}
-                    className={index === i ? "is-active" : ""}
-                    onClick={() => setIndex(i)}
-                    onMouseEnter={() => setIndex(i)}
-                    aria-label={`View media ${i + 1}`}>
-                    {media._type === "mediaVideo" ? (
-                      <img
-                        src={`https://image.mux.com/${media.video?.asset?.playbackId}/thumbnail.webp?time=0&width=264`}
-                        alt={media.caption || input.title || ""}
-                        width={132}
-                      />
-                    ) : (
-                      <Figure
-                        asset={
-                          media._type === "mediaImage"
-                            ? media.image?.asset
-                            : media.asset
-                        }
-                        alt={input.title}
-                        width={132}
-                      />
-                    )}
-                  </li>
-                ))}
-                {input.media?.map((media, i) => (
-                  <li
-                    key={media._key}
-                    className={index === i ? "is-active" : ""}
-                    onClick={() => setIndex(i)}
-                    onMouseEnter={() => setIndex(i)}
-                    aria-label={`View media ${i + 1}`}>
-                    {media._type === "mediaVideo" ? (
-                      <img
-                        src={`https://image.mux.com/${media.video?.asset?.playbackId}/thumbnail.webp?time=0&width=264`}
-                        alt={media.caption || input.title || ""}
-                        width={132}
-                      />
-                    ) : (
-                      <Figure
-                        asset={
-                          media._type === "mediaImage"
-                            ? media.image?.asset
-                            : media.asset
-                        }
-                        alt={input.title}
-                        width={132}
-                      />
-                    )}
-                  </li>
-                ))}
-              </ul>
+            <div className='content__nav col-span-1 md:col-span-5'>
+              <div className='hidden-sm'>
+                <ProjectPagination input={input} />
+              </div>
+              <div className='media-controls hide-sb'>
+                <ul>
+                  {/* <li>{index}</li> */}
+                  {input.media?.map((media, i) => (
+                    <li
+                      key={media._key}
+                      className={index === i ? "is-active" : ""}
+                      onClick={() => setIndex(i)}
+                      onMouseEnter={() => setIndex(i)}
+                      aria-label={`View media ${i + 1}`}>
+                      {media._type === "mediaVideo" ? (
+                        <img
+                          src={`https://image.mux.com/${media.video?.asset?.playbackId}/thumbnail.webp?time=0&width=264`}
+                          alt={media.caption || input.title || ""}
+                          width={132}
+                        />
+                      ) : (
+                        <Figure
+                          asset={
+                            media._type === "mediaImage"
+                              ? media.image?.asset
+                              : media.asset
+                          }
+                          alt={input.title}
+                          width={132}
+                        />
+                      )}
+                    </li>
+                  ))}
+                  {input.media?.map((media, i) => (
+                    <li
+                      key={media._key}
+                      className={index === i ? "is-active" : ""}
+                      onClick={() => setIndex(i)}
+                      onMouseEnter={() => setIndex(i)}
+                      aria-label={`View media ${i + 1}`}>
+                      {media._type === "mediaVideo" ? (
+                        <img
+                          src={`https://image.mux.com/${media.video?.asset?.playbackId}/thumbnail.webp?time=0&width=264`}
+                          alt={media.caption || input.title || ""}
+                          width={132}
+                        />
+                      ) : (
+                        <Figure
+                          asset={
+                            media._type === "mediaImage"
+                              ? media.image?.asset
+                              : media.asset
+                          }
+                          alt={input.title}
+                          width={132}
+                        />
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>

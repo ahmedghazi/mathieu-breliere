@@ -48,7 +48,7 @@ const ContentInfos = ({ input }: Props) => {
                 {/* <pre>{JSON.stringify(clients, null, 2)}</pre> */}
               </ul>
             </div>
-            <div className='col col-span-6 col-start-5 md:col-span-1'>
+            <div className='col col-span-6 col-start-5 md:col-span-1 follow'>
               <h3>Follow </h3>
               <ul>
                 {input.follow?.map((item, index) => (
