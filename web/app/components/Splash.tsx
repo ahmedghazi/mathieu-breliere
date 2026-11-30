@@ -47,7 +47,7 @@ const Splash = ({ siteName, baseline }: Props) => {
       // !spacer?.current
     )
       return;
-    const headerSitenmame = document.querySelector("header .site-name");
+    const headerSitenmame = document.querySelector("header .site-name a");
     if (!headerSitenmame) return;
     const headerSitenmameBounding = headerSitenmame.getBoundingClientRect();
     // measured before any animation is attached = resting position (translateY(0))
