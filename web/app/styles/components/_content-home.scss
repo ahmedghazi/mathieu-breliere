@@ -21,4 +21,22 @@
       color: var(--color-primary);
     }
   }
+
+  @media all and (max-width: variables.$md) {
+    .txt {
+      &::after {
+        content: "";
+        display: block;
+        height: 100px;
+        width: 100dvw;
+        grid-column: span 5 / span 5;
+        background-color: var(--color-bg);
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        pointer-events: none;
+      }
+    }
+  }
 }
