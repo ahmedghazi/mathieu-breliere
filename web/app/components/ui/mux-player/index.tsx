@@ -62,6 +62,13 @@ const MuxPlayer = ({
   onLoaded,
 }: Props) => {
   const wrapperRef = useRef<HTMLDivElement>(null);
+  // Safari-prefixed fullscreen APIs (not in lib.dom)
+  type FullscreenWrapper = HTMLDivElement & {
+    webkitRequestFullscreen?: () => void;
+  };
+  type IOSVideoElement = HTMLVideoElement & {
+    webkitEnterFullscreen?: () => void;
+  };
   const playerRef = useRef<MuxPlayerRefAttributes>(null);
   const shouldAutoPlay = background || autoPlay;
   const poster = `https://image.mux.com/${playbackId}/thumbnail.webp?time=0`;
@@ -134,16 +141,27 @@ const MuxPlayer = ({
 
   const _toggleFullscreen = () => {
     // fullscreen the wrapper, not the player, so the custom controls follow
-    const wrapper = wrapperRef.current;
+    const wrapper = wrapperRef.current as FullscreenWrapper | null;
     if (!wrapper) return;
     if (document.fullscreenElement) {
       document.exitFullscreen().then(() => {
         setVideo((prev) => ({ ...prev, isFullscreen: false }));
       });
-    } else {
-      wrapper.requestFullscreen?.().then(() => {
+    } else if (wrapper.requestFullscreen) {
+      wrapper.requestFullscreen().then(() => {
         setVideo((prev) => ({ ...prev, isFullscreen: true }));
       });
+    } else if (wrapper.webkitRequestFullscreen) {
+      // older iPadOS / Safari: prefixed, returns nothing
+      wrapper.webkitRequestFullscreen();
+      setVideo((prev) => ({ ...prev, isFullscreen: true }));
+    } else {
+      // iPhone: only a <video> can go fullscreen, in the native iOS player
+      // (custom controls don't follow; iOS shows its own)
+      const nativeVideo = playerRef.current?.media?.nativeEl as
+        | IOSVideoElement
+        | undefined;
+      nativeVideo?.webkitEnterFullscreen?.();
     }
   };
   return (
