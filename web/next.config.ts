@@ -13,7 +13,6 @@ const nextConfig: NextConfig = {
     remotePatterns: [
       { hostname: "cdn.sanity.io" },
       { hostname: "image.mux.com" },
-      // { hostname: "source.unsplash.com" },
     ],
   },
   turbopack: {

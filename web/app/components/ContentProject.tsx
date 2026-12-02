@@ -42,7 +42,7 @@ const ContentProject = ({ input }: Props) => {
       <div className='txt'>
         <div className='spacer'></div>
         <div className='body'>
-          <div className='grid grid-cols-3 md:grid-cols-12 gap-sm'>
+          <div className='grid grid-cols-3 md:grid-cols-12 gap-sm w-full'>
             <div className='content__header col-span-2 md:col-span-7'>
               <div className='b-l'>
                 <h1>{input.title}</h1>

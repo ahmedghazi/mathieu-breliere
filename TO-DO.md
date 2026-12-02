@@ -41,5 +41,7 @@ Je regarderai le Mobile quand c’est fini sur Desktop.
 
 - - tu peux regarder
 
-- bg blanc
-- pb de zoom sur mobile
+- [ ] pb de zoom sur mobile
+- [ ] pb fullscreen sur mobile
+- [ ] pb de fond noir ou jaune sur certaines pages
+- [ ] fleche sur credits
