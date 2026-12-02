@@ -11,18 +11,36 @@
   details {
     font-size: var(--text-sm);
     &[open] {
-      summary::marker {
-        display: none;
+      // summary::marker {
+      //   display: none;
+      //   content: ".";
+      // }
+      summary::before {
         content: ".";
       }
     }
     summary {
       cursor: pointer;
       color: var(--color-secondary);
-      &::marker {
+      list-style: none;
+
+      &::-webkit-details-marker {
         display: none;
+      }
+
+      &::marker {
         content: "";
       }
+
+      &::before {
+        content: "";
+      }
+      // &::-webkit-details-marker {
+      //   display: none; // Safari / iOS
+      // }
+      // &::marker {
+      //   content: "";
+      // }
     }
     .text {
       max-height: calc(var(--txt-h) - 4em);
@@ -73,6 +91,9 @@
     .body {
       .grid {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      summary {
       }
       .content__nav {
         .media-controls {
