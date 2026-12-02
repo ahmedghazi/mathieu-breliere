@@ -12,9 +12,9 @@ type Props = {
 const ContentInfos = ({ input }: Props) => {
   const { isInfos, setIsInfos } = usePageContext();
   const clients = input.clients || input.clientsAll || [];
-  console.log(input);
-  console.log("clients", input.clients);
-  console.log("clientsAll", input.clientsAll);
+  // console.log(input);
+  // console.log("clients", input.clients);
+  // console.log("clientsAll", input.clientsAll);
   return (
     <div className={clsx("content--infos overlay", isInfos && "is-active")}>
       <div className='backdrop' onClick={() => setIsInfos(false)}></div>

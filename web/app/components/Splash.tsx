@@ -26,6 +26,7 @@ const Splash = ({ siteName, baseline }: Props) => {
   const sitename = useRef<HTMLDivElement>(null);
   const baselineRef = useRef<HTMLDivElement>(null);
   const tl = useRef<Timeline | null>(null);
+  // const duration = 750;
   const duration = 750;
   const { isMobile } = useDeviceDetect();
 
@@ -36,7 +37,7 @@ const Splash = ({ siteName, baseline }: Props) => {
 
   const slideOut = [
     { opacity: 1, transform: "translateY(0)" },
-    { opacity: 0, transform: "translateY(50vh)" },
+    { opacity: 0, transform: "translateY(0vh)" },
   ];
 
   const _setupTimeline = () => {
@@ -70,7 +71,8 @@ const Splash = ({ siteName, baseline }: Props) => {
         baselineRef?.current,
         slideIn,
         { duration: duration },
-        `-=${duration}`,
+        // `+=${duration}`,
+        "+=500",
       )
       .addLabel("step2", "+=500")
       .call(() => {
@@ -86,7 +88,16 @@ const Splash = ({ siteName, baseline }: Props) => {
         { duration: duration },
         "step2",
       )
-      .add(baselineRef?.current, slideOut, { duration: duration }, "step2")
+      .add(
+        baselineRef?.current,
+        [
+          { opacity: 0 },
+          // { transform: "translate(0, 0)" },
+          // { transform: `translate(${dx}px, ${dy}px)` },
+        ],
+        { duration: duration },
+        "step2",
+      )
       .add(wrapper?.current, { opacity: 0 }, { duration: duration });
   };
 
