@@ -12,6 +12,9 @@ type Props = {
 const ContentInfos = ({ input }: Props) => {
   const { isInfos, setIsInfos } = usePageContext();
   const clients = input.clients || input.clientsAll || [];
+  console.log(input);
+  console.log("clients", input.clients);
+  console.log("clientsAll", input.clientsAll);
   return (
     <div className={clsx("content--infos overlay", isInfos && "is-active")}>
       <div className='backdrop' onClick={() => setIsInfos(false)}></div>
@@ -35,7 +38,18 @@ const ContentInfos = ({ input }: Props) => {
             </div>
             <div className='col col-span-6 col-start-5 md:col-span-4 clients'>
               <h3>Clients</h3>
+              {/* <pre>{JSON.stringify(clients.length, null, 2)}</pre> */}
               <ul>
+                {clients?.map((item, index) => (
+                  <li key={index}>
+                    <a
+                      href={item.link || ""}
+                      target='_blank'
+                      rel='noopener noreferrer'>
+                      {item.title}
+                    </a>
+                  </li>
+                ))}
                 {clients?.map((item, index) => (
                   <li key={index}>
                     <a

@@ -53,7 +53,7 @@ export async function getSettings(): Promise<SETTINGS_QUERY_RESULT> {
 /**
  * CONTENT INFOS
  */
-export const CONTENT_INFOS_QUERY = defineQuery(`*[_type == "infos"][0]{
+export const CONTENT_INFOS_QUERY = defineQuery(`*[_type == "infos" && _id == "infos"][0]{
   ...,
   clients[]->{
     ${reference},

@@ -53,7 +53,7 @@ const ContentHome = ({ input }: Props) => {
                     </Link>
                   </li>
                 ))}
-                {input?.projects?.map((project, i) => (
+                {/* {input?.projects?.map((project, i) => (
                   <li key={i} data-index={index}>
                     <Link
                       onMouseEnter={() => setIndex(i)}
@@ -62,7 +62,7 @@ const ContentHome = ({ input }: Props) => {
                       {project.title}
                     </Link>
                   </li>
-                ))}
+                ))} */}
               </ul>
             </div>
           </AsciiTree>

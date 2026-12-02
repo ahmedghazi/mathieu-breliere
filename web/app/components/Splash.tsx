@@ -30,7 +30,7 @@ const Splash = ({ siteName, baseline }: Props) => {
   const { isMobile } = useDeviceDetect();
 
   const slideIn = [
-    { opacity: 0, transform: "translateY(-50vh)" },
+    { opacity: 0, transform: "translateY(0vh)" },
     { opacity: 1, transform: "translateY(0)" },
   ];
 
@@ -70,7 +70,7 @@ const Splash = ({ siteName, baseline }: Props) => {
         baselineRef?.current,
         slideIn,
         { duration: duration },
-        `-=${duration / 2}`,
+        `-=${duration}`,
       )
       .addLabel("step2", "+=500")
       .call(() => {

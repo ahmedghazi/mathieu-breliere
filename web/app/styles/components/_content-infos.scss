@@ -54,10 +54,20 @@
       font-size: var(--text-sm);
       column-count: 2;
       column-gap: var(--spacing-sm);
+      a {
+        color: var(--color-primary);
+        &:hover {
+          color: var(--color-secondary);
+        }
+      }
     }
   }
+  .text a,
   .follow a {
     color: var(--color-secondary);
+    &:hover {
+      color: var(--color-primary);
+    }
   }
 
   @media screen and (max-width: 768px) {

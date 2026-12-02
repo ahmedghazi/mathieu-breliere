@@ -43,7 +43,7 @@ body {
   }
   main {
     grid-column: span 12 / span 12;
-    overflow: hidden;
+    // overflow: hidden;
   }
 }
 body:has(.content--projects) #page {

@@ -48,8 +48,10 @@ export const structure = (S: any) =>
         .schemaType('projects')
         .child(S.editor().title('Projects').schemaType('projects').documentId('projects')),
       S.listItem().title('Project').schemaType('project').child(S.documentTypeList('project')),
-      S.listItem().title('Client').schemaType('client').child(S.documentTypeList('client')),
       S.listItem().title('Tag').schemaType('tag').child(S.documentTypeList('tag')),
+      S.divider(),
+
+      S.listItem().title('Client').schemaType('client').child(S.documentTypeList('client')),
       S.divider(),
 
       S.listItem()
