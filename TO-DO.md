@@ -40,3 +40,6 @@ J’ai regardé Desktop d’abord, je te fais les commentaires par mail comme il
 Je regarderai le Mobile quand c’est fini sur Desktop.
 
 - - tu peux regarder
+
+- bg blanc
+- pb de zoom sur mobile

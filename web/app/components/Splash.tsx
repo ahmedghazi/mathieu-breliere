@@ -22,13 +22,13 @@ const Splash = ({ siteName, baseline }: Props) => {
   const [ready, setReady] = useState(false);
   const [completed, setCompleted] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
-  const spacer = useRef<HTMLDivElement>(null);
+  // const spacer = useRef<HTMLDivElement>(null);
   const sitename = useRef<HTMLDivElement>(null);
   const baselineRef = useRef<HTMLDivElement>(null);
   const tl = useRef<Timeline | null>(null);
   // const duration = 750;
   const duration = 750;
-  const { isMobile } = useDeviceDetect();
+  // const { isMobile } = useDeviceDetect();
 
   const slideIn = [
     { opacity: 0, transform: "translateY(0vh)" },
