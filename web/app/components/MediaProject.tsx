@@ -23,24 +23,38 @@ const MediaProject = ({
     threshold: 0,
   });
 
+  const _aspectRatioResolver = (aspectRatio: string) => {
+    if (!aspectRatio) return "";
+    const parts = aspectRatio.split(":");
+    const [width, height] = parts.map((part) => parseInt(part));
+    console.log(width, height);
+    return width > height ? "is-landscape" : "is-portrait";
+  };
+
   return (
     <div className='media-project' ref={ref}>
       {!hasVideo && input.imageCover && (
         <Figure asset={input.imageCover?.asset} alt={input?.title} />
       )}
       {hasVideo && input.videoCover?.asset?.playbackId && (
-        <MuxPlayer
-          // remount when the project changes (home hover)
-          key={input._id}
-          playbackId={input.videoCover?.asset?.playbackId}
-          title={input.title || undefined}
-          aspectRatio={input.videoCover.asset.data?.aspect_ratio}
-          priority={priority}
-          background={!playerWithControls}
-          autoPlay
-          loop
-          canPlay={inView}
-        />
+        <>
+          {/* <pre>{JSON.stringify(input.videoCover.asset.data, null, 2)}</pre> */}
+          <MuxPlayer
+            // remount when the project changes (home hover)
+            key={input._id}
+            playbackId={input.videoCover?.asset?.playbackId}
+            title={input.title || undefined}
+            aspectRatio={input.videoCover.asset.data?.aspect_ratio}
+            priority={priority}
+            background={!playerWithControls}
+            autoPlay
+            loop
+            canPlay={inView}
+            className={_aspectRatioResolver(
+              input.videoCover.asset.data?.aspect_ratio || "",
+            )}
+          />
+        </>
       )}
     </div>
   );

@@ -1,5 +1,6 @@
 import website from "@/app/config/website";
 import { urlFor } from "@/app/sanity-api/sanity-utils";
+import clsx from "clsx";
 import Image from "next/image";
 import React from "react";
 import { SanityImageAsset } from "sanity-codegen";
@@ -11,8 +12,13 @@ type Props = {
 };
 
 const Figure = ({ asset, width = 2000, alt = website.title }: Props) => {
+  const aspectRatio = asset?.metadata?.dimensions?.aspectRatio;
   return (
-    <figure>
+    <figure
+      className={clsx(
+        "figure",
+        aspectRatio > 1 ? `is-landscape` : `is-portrait`,
+      )}>
       <Image
         src={urlFor(asset, width)}
         width={asset?.metadata?.dimensions.width || width}

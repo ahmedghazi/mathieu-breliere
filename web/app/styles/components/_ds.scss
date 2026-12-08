@@ -5,8 +5,22 @@
   img,
   mux-player {
     height: 100% !important;
-    object-fit: contain;
+    // object-fit: contain;
     vertical-align: top;
+  }
+
+  figure {
+    &.is-landscape img {
+      object-fit: cover;
+    }
+    &.is-portrait img {
+      object-fit: contain;
+    }
+  }
+  .mux-player.is-landscape {
+    mux-player {
+      --media-object-fit: cover;
+    }
   }
 }
 .txt {

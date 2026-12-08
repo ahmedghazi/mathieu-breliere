@@ -41,7 +41,9 @@ Je regarderai le Mobile quand c’est fini sur Desktop.
 
 - - tu peux regarder
 
-- [ ] pb de zoom sur mobile
-- [ ] pb fullscreen sur mobile
+- [x] pb de zoom sur mobile projects
+- [x] pb fullscreen sur mobile
+  - iPhone : ouvre le lecteur natif iOS (pas de fullscreen d'élément sur iPhone, iOS 26 compris), donc nos contrôles custom n'y sont pas
+  - [ ] si le client veut garder les contrôles custom sur iPhone : faux fullscreen en CSS (wrapper `position: fixed; inset: 0`), mais la barre d'adresse Safari reste visible
 - [ ] pb de fond noir ou jaune sur certaines pages
-- [ ] fleche sur credits
+- [x] fleche sur credits
