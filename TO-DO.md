@@ -34,7 +34,7 @@ J’ai regardé Desktop d’abord, je te fais les commentaires par mail comme il
 
 - [x] Quand on est sur Infos, on a du mal à revenir sur Selected ou Index, on doit cliquer plusieurs fois sur mon ordi?
 
-- [ ] Pour cette page Info, c’est mieux sur fond blanc. Je me demande s’il ne faut pas animer légèrement l’apparition des infos de façon plus graduelle.
+- [x] Pour cette page Info, c’est mieux sur fond blanc. Je me demande s’il ne faut pas animer légèrement l’apparition des infos de façon plus graduelle.
 - - tu as quoi en tête pour l'animation?
 
 Je regarderai le Mobile quand c’est fini sur Desktop.
@@ -45,5 +45,6 @@ Je regarderai le Mobile quand c’est fini sur Desktop.
 - [x] pb fullscreen sur mobile
   - iPhone : ouvre le lecteur natif iOS (pas de fullscreen d'élément sur iPhone, iOS 26 compris), donc nos contrôles custom n'y sont pas
   - [ ] si le client veut garder les contrôles custom sur iPhone : faux fullscreen en CSS (wrapper `position: fixed; inset: 0`), mais la barre d'adresse Safari reste visible
-- [ ] pb de fond noir ou jaune sur certaines pages
+- [x] pb de fond noir ou jaune sur certaines pages
 - [x] fleche sur credits
+- [ ] maj des urls revalidate
