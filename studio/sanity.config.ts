@@ -28,7 +28,7 @@ import {structure} from './src/deskStructure'
 import {media} from 'sanity-plugin-media'
 import {muxInput} from 'sanity-plugin-mux-input'
 
-const remoteURL = '__SITE_URL__'
+const remoteURL = 'https://mathieu-breliere.vercel.app'
 const localURL = 'http://localhost:3000'
 const previewURL = window.location.hostname === 'localhost' ? localURL : remoteURL
 
