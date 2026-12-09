@@ -33,12 +33,17 @@ header {
       button {
         cursor: pointer;
       }
+      a,
+      button {
+        white-space: nowrap;
+      }
     }
     a,
     button {
       &.is-active {
         &::before {
           content: ". ";
+          display: inline-block;
         }
       }
     }
@@ -68,11 +73,9 @@ header {
     left: 0;
     width: 100%;
     height: var(--app-h);
-    // display: grid;
-    // grid-template-columns: repeat(5, minmax(0, 1fr));
     padding-left: var(--spacing-sm);
     padding-right: var(--spacing-sm);
-    display: flex;
+    // display: flex;
     flex-direction: column;
     gap: var(--spacing-sm);
     &.is-projects {
@@ -99,17 +102,15 @@ header {
       grid-column: span 5 / span 5;
       flex-shrink: 0;
     }
-    .spacer {
-      // height: calc(var(--media-h) - var(--spacing-sm));
-    }
+
     .flex {
       height: var(--txt-h);
+      display: flex;
+      // align-items: center;
     }
     .site-name {
       order: 2;
       padding-left: 0;
-      // line-height: 0.87;
-      // transform: translateY(0.35em);
     }
     nav {
       padding-left: var(--spacing-xs);
