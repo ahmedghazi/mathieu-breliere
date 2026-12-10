@@ -102,26 +102,13 @@ export const PROJECT_QUERY =
   media[]{
     _key,
     _type == "image" => {
+      _type,
       ${image}
     },
-    // mediaImage / mediaVideo are referenced documents: dereference them
-    _type == "reference" => {
-      ...@->{
-        _type,
-        _id,
-        caption,
-        _type == "mediaImage" => {
-          image{
-            ${image}
-          }
-        },
-        _type == "mediaVideo" => {
-          video{
-            asset->{
-              ...
-            }
-          }
-        }
+    _type == "mux.video" => {
+      _type,
+      asset->{
+        ...
       }
     }
   },

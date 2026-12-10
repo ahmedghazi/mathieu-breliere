@@ -15,24 +15,20 @@ type Props = {
 const ContentProject = ({ input }: Props) => {
   const [index, setIndex] = useState<number>(0);
   const media = input.media?.[index];
+  console.log(input.media);
   return (
     <div className='content--project'>
       <div className='media'>
         {media?._type === "image" && (
           <Figure asset={media.asset} alt={input.title} />
         )}
-        {media?._type === "mediaImage" && (
-          <Figure
-            asset={media.image?.asset}
-            alt={media.caption || input.title}
-          />
-        )}
-        {media?._type === "mediaVideo" && media.video?.asset?.playbackId && (
+
+        {media?._type === "mux.video" && media.asset?.playbackId && (
           <MuxPlayer
             key={media._key}
-            playbackId={media.video.asset.playbackId}
-            title={media.caption || input.title}
-            aspectRatio={media.video.asset.data?.aspect_ratio}
+            playbackId={media.asset.playbackId}
+            title={input.title}
+            aspectRatio={media.asset.data?.aspect_ratio}
             priority
             autoPlay
             loop
@@ -70,27 +66,26 @@ const ContentProject = ({ input }: Props) => {
                       onClick={() => setIndex(i)}
                       onMouseEnter={() => setIndex(i)}
                       aria-label={`View media ${i + 1}`}>
-                      {media._type === "mediaVideo" ? (
-                        <Image
-                          src={`https://image.mux.com/${media.video?.asset?.playbackId}/thumbnail.webp?time=0&width=264`}
-                          alt={media.caption || input.title || ""}
-                          width={132}
-                          height={74}
-                        />
-                      ) : (
-                        <Figure
-                          asset={
-                            media._type === "mediaImage"
-                              ? media.image?.asset
-                              : media.asset
-                          }
-                          alt={input.title}
-                          width={132}
-                        />
-                      )}
+                      <>
+                        {media._type === "image" && (
+                          <Figure
+                            asset={media.asset}
+                            alt={input.title}
+                            width={132}
+                          />
+                        )}
+                        {media._type === "mux.video" && (
+                          <Image
+                            src={`https://image.mux.com/${media.asset?.playbackId}/thumbnail.webp?time=0&width=264`}
+                            alt={input.title || ""}
+                            width={132}
+                            height={74}
+                          />
+                        )}
+                      </>
                     </li>
                   ))}
-                  {input.media?.map((media, i) => (
+                  {/* {input.media?.map((media, i) => (
                     <li
                       key={media._key}
                       className={index === i ? "is-active" : ""}
@@ -115,7 +110,7 @@ const ContentProject = ({ input }: Props) => {
                         />
                       )}
                     </li>
-                  ))}
+                  ))} */}
                 </ul>
               </div>
             </div>

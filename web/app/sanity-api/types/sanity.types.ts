@@ -1062,7 +1062,7 @@ export type HOME_QUERY_RESULT = {
 
 // Source: ../web/app/sanity-api/sanity-queries.tsx
 // Variable: PROJECT_QUERY
-// Query: *[_type == "project" && slug.current == $slug][0]{  ...,  seo{    	...,	metaImage{			...,	asset->{		...,		url,		extension,		mimeType	}	}  },  media[]{    _key,    _type == "image" => {      	...,	asset->{		...,		url,		extension,		mimeType	}    },    // mediaImage / mediaVideo are referenced documents: dereference them    _type == "reference" => {      ...@->{        _type,        _id,        caption,        _type == "mediaImage" => {          image{            	...,	asset->{		...,		url,		extension,		mimeType	}          }        },        _type == "mediaVideo" => {          video{            asset->{              ...            }          }        }      }    }  },  "prev": *[_type == "project" && defined(slug.current) && slug.current < $slug] | order(_createdAt desc) [0] {    		_id,	_type,	slug,	"title": coalesce(title, name),  },  "next": *[_type == "project" && defined(slug.current) && slug.current > $slug] | order(_createdAt asc) [0] {    		_id,	_type,	slug,	"title": coalesce(title, name),  }}
+// Query: *[_type == "project" && slug.current == $slug][0]{  ...,  seo{    	...,	metaImage{			...,	asset->{		...,		url,		extension,		mimeType	}	}  },  media[]{    _key,    _type == "image" => {      	...,	asset->{		...,		url,		extension,		mimeType	}    },    _type == "mux.video" => {      video{        asset->{          ...        }      }    },    // mediaImage / mediaVideo are referenced documents: dereference them    // _type == "reference" => {    //   ...@->{    //     _type,    //     _id,    //     caption,    //     _type == "mediaImage" => {    //       image{    //         	...,	asset->{		...,		url,		extension,		mimeType	}    //       }    //     },    //     _type == "mediaVideo" => {    //       video{    //         asset->{    //           ...    //         }    //       }    //     }    //   }    // }  },  "prev": *[_type == "project" && defined(slug.current) && slug.current < $slug] | order(_createdAt desc) [0] {    		_id,	_type,	slug,	"title": coalesce(title, name),  },  "next": *[_type == "project" && defined(slug.current) && slug.current > $slug] | order(_createdAt asc) [0] {    		_id,	_type,	slug,	"title": coalesce(title, name),  }}
 export type PROJECT_QUERY_RESULT = {
   _id: string;
   _type: "project";
@@ -1150,6 +1150,40 @@ export type PROJECT_QUERY_RESULT = {
       }
     | {
         _key: string;
+        video: null;
+        _type: "mux.video";
+        asset: {
+          _id: string;
+          _type: "mux.videoAsset";
+          _createdAt: string;
+          _updatedAt: string;
+          _rev: string;
+          status?: string;
+          assetId?: string;
+          playbackId?: string;
+          filename?: string;
+          thumbTime?: number;
+          data?: MuxAssetData;
+          robotsJobs?: Array<
+            {
+              _key: string;
+            } & MuxRobotsJob
+          >;
+          robotsOutputs?: MuxRobotsOutputs;
+          robotsDirectiveRuns?: Array<
+            {
+              _key: string;
+            } & MuxRobotsDirectiveRun
+          >;
+          robotsPendingCreates?: Array<
+            {
+              _key: string;
+            } & MuxRobotsPendingCreate
+          >;
+          url: null;
+          extension: null;
+          mimeType: null;
+        } | null;
       }
   > | null;
   credits?: BlockContent;
@@ -1473,7 +1507,7 @@ declare global {
     '*[_type == "settings"][0]{\n  ...,\n  navPrimary[]{\n    \n\t...,\n\t_type == \'linkInternal\' => {\n\t\t\n\t...,\n\tlink->{\n\t\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n\n\t},\n\t// submenu[]{\n\t// \t...,\n\t// \tlink->{\n\t// \t\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n\n\t// \t},\n\t// }\n\n\t}\n\n  },\n  navTags[]->{\n    \n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n\n  },\n  message404[]{\n    \n\t...,\n\tmarkDefs[]{\n\t\t...,\n\t\t_type == \'linkInternal\' => {\n\t\t\t\n\t...,\n\tlink->{\n\t\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n\n\t},\n\t// submenu[]{\n\t// \t...,\n\t// \tlink->{\n\t// \t\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n\n\t// \t},\n\t// }\n\n\t\t}\n\t},\n\t_type == \'embed\' => {\n\t\t...\n\t},\n\t_type == \'image\' => {\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t}\n\n  },\n\n}': SETTINGS_QUERY_RESULT;
     '*[_type == "infos" && _id == "infos"][0]{\n  ...,\n  clients[]->{\n    \n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n,\n    link\n  },\n  "clientsAll": *[_type == "client"] | order(name asc){\n    \n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n,\n    link\n  }\n}': CONTENT_INFOS_QUERY_RESULT;
     '*[_type == "home"][0]{\n  ...,\n  seo{\n    \n\t...,\n\tmetaImage{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t}\n\n  },\n  projects[]->{\n    \n\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n,\n\timageCover{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t},\n\t"videoCover": coalesce(videoCover, videocover){\n\t\tasset->{\n\t\t\t...\n\t\t}\n\t},\n\ttags[]->{\n\t\t...\n\t}\n\n  }\n}': HOME_QUERY_RESULT;
-    '*[_type == "project" && slug.current == $slug][0]{\n  ...,\n  seo{\n    \n\t...,\n\tmetaImage{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t}\n\n  },\n  media[]{\n    _key,\n    _type == "image" => {\n      \n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n    },\n    // mediaImage / mediaVideo are referenced documents: dereference them\n    _type == "reference" => {\n      ...@->{\n        _type,\n        _id,\n        caption,\n        _type == "mediaImage" => {\n          image{\n            \n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n          }\n        },\n        _type == "mediaVideo" => {\n          video{\n            asset->{\n              ...\n            }\n          }\n        }\n      }\n    }\n  },\n  "prev": *[_type == "project" && defined(slug.current) && slug.current < $slug] | order(_createdAt desc) [0] {\n    \n\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n,\n\n\n  },\n  "next": *[_type == "project" && defined(slug.current) && slug.current > $slug] | order(_createdAt asc) [0] {\n    \n\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n,\n\n\n  }\n}': PROJECT_QUERY_RESULT;
+    '*[_type == "project" && slug.current == $slug][0]{\n  ...,\n  seo{\n    \n\t...,\n\tmetaImage{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t}\n\n  },\n  media[]{\n    _key,\n    _type == "image" => {\n      \n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n    },\n    _type == "mux.video" => {\n      video{\n        asset->{\n          ...\n        }\n      }\n    },\n    // mediaImage / mediaVideo are referenced documents: dereference them\n    // _type == "reference" => {\n    //   ...@->{\n    //     _type,\n    //     _id,\n    //     caption,\n    //     _type == "mediaImage" => {\n    //       image{\n    //         \n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n    //       }\n    //     },\n    //     _type == "mediaVideo" => {\n    //       video{\n    //         asset->{\n    //           ...\n    //         }\n    //       }\n    //     }\n    //   }\n    // }\n  },\n  "prev": *[_type == "project" && defined(slug.current) && slug.current < $slug] | order(_createdAt desc) [0] {\n    \n\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n,\n\n\n  },\n  "next": *[_type == "project" && defined(slug.current) && slug.current > $slug] | order(_createdAt asc) [0] {\n    \n\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n,\n\n\n  }\n}': PROJECT_QUERY_RESULT;
     '*[_type == "projects" ][0]{\n  ...,\n  seo{\n    \n\t...,\n\tmetaImage{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t}\n\n  },\n  "projects": *[_type == "project" && defined(slug.current)] | order(_createdAt desc){\n    \n\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n,\n\timageCover{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t},\n\t"videoCover": coalesce(videoCover, videocover){\n\t\tasset->{\n\t\t\t...\n\t\t}\n\t},\n\ttags[]->{\n\t\t...\n\t}\n\n  }\n}': PROJECTS_QUERY_RESULT;
     '*[_type == "project" && defined(slug.current)] | order(_createdAt desc){\n    seo{\n      \n\t...,\n\tmetaImage{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t}\n\n    },\n    \n\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n,\n\timageCover{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t},\n\t"videoCover": coalesce(videoCover, videocover){\n\t\tasset->{\n\t\t\t...\n\t\t}\n\t},\n\ttags[]->{\n\t\t...\n\t}\n,\n    _updatedAt\n}': ALL_PROJECTS_QUERY_RESULT;
     '*[_type == "page" && slug.current == $slug][0]{\n  ...,\n  seo{\n    \n\t...,\n\tmetaImage{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t}\n\n  }\n}': PAGE_QUERY_RESULT;
