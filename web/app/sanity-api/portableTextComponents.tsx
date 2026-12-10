@@ -28,15 +28,18 @@ const portableTextComponents: PortableTextComponents = {
     //   console.log(value)
     //   return <img src={urlFor(value.asset)} alt="some image" />
     // },
-    textIcon: ({ value }) => {
-      return (
-        <Image
-          src={urlFor(value.icon.asset, 60)}
-          alt='icon'
-          width={60}
-          height={60}
-        />
-      );
+    // textIcon: ({ value }) => {
+    //   return (
+    //     <Image
+    //       src={urlFor(value.icon.asset, 60)}
+    //       alt='icon'
+    //       width={60}
+    //       height={60}
+    //     />
+    //   );
+    // },
+    embed: ({ value }) => {
+      return <div dangerouslySetInnerHTML={{ __html: value.iframe }} />;
     },
   },
 

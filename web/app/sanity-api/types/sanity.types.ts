@@ -35,6 +35,26 @@ export type MaxScores = {
   violence?: number;
 };
 
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type Embed = {
+  _type: "embed";
+  title?: string;
+  placeholder?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    _type: "image";
+  };
+  iframe?: string;
+};
+
 export type MediaVideo = {
   _id: string;
   _type: "mediaVideo";
@@ -55,13 +75,6 @@ export type MuxVideoAssetReference = {
 export type MuxVideo = {
   _type: "mux.video";
   asset?: MuxVideoAssetReference;
-};
-
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
 };
 
 export type MediaImage = {
@@ -193,6 +206,9 @@ export type BlockContent = Array<
       _type: "image";
       _key: string;
     }
+  | ({
+      _key: string;
+    } & Embed)
 >;
 
 export type Seo = {
@@ -206,6 +222,24 @@ export type Seo = {
     crop?: SanityImageCrop;
     _type: "image";
   };
+};
+
+export type Page = {
+  _id: string;
+  _type: "page";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  seo?: Seo;
+  title?: string;
+  slug?: Slug;
+  text?: BlockContent;
+};
+
+export type Slug = {
+  _type: "slug";
+  current?: string;
+  source?: string;
 };
 
 export type ClientReference = {
@@ -264,20 +298,6 @@ export type Settings = {
   customCss?: string;
 };
 
-export type MediaVideoReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "mediaVideo";
-};
-
-export type MediaImageReference = {
-  _ref: string;
-  _type: "reference";
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: "mediaImage";
-};
-
 export type Project = {
   _id: string;
   _type: "project";
@@ -310,8 +330,9 @@ export type Project = {
         _type: "image";
         _key: string;
       }
-    | MediaVideoReference
-    | MediaImageReference
+    | ({
+        _key: string;
+      } & MuxVideo)
   >;
   credits?: BlockContent;
 };
@@ -324,12 +345,6 @@ export type Tag = {
   _rev: string;
   title?: string;
   slug?: Slug;
-};
-
-export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
 };
 
 export type Home = {
@@ -692,10 +707,11 @@ export type AllSanitySchemaTypes =
   | Summarize
   | Moderate
   | MaxScores
+  | SanityImageAssetReference
+  | Embed
   | MediaVideo
   | MuxVideoAssetReference
   | MuxVideo
-  | SanityImageAssetReference
   | MediaImage
   | SanityImageCrop
   | SanityImageHotspot
@@ -709,14 +725,13 @@ export type AllSanitySchemaTypes =
   | LinkExternal
   | BlockContent
   | Seo
+  | Page
+  | Slug
   | ClientReference
   | Infos
   | Settings
-  | MediaVideoReference
-  | MediaImageReference
   | Project
   | Tag
-  | Slug
   | Home
   | Projects
   | Client
@@ -843,6 +858,20 @@ export type SETTINGS_QUERY_RESULT = {
         level?: number;
         _type: "block";
         _key: string;
+      }
+    | {
+        _key: string;
+        _type: "embed";
+        title?: string;
+        placeholder?: {
+          asset?: SanityImageAssetReference;
+          media?: unknown;
+          hotspot?: SanityImageHotspot;
+          crop?: SanityImageCrop;
+          _type: "image";
+        };
+        iframe?: string;
+        markDefs: null;
       }
     | {
         asset: {
@@ -1091,77 +1120,6 @@ export type PROJECT_QUERY_RESULT = {
   videoCover?: MuxVideo;
   media: Array<
     | {
-        _key: null;
-        _type: "mediaImage";
-        _id: string;
-        caption: string | null;
-        image: {
-          asset: {
-            _id: string;
-            _type: "sanity.imageAsset";
-            _createdAt: string;
-            _updatedAt: string;
-            _rev: string;
-            originalFilename?: string;
-            label?: string;
-            title?: string;
-            description?: string;
-            altText?: string;
-            sha1hash?: string;
-            extension: string | null;
-            mimeType: string | null;
-            size?: number;
-            assetId?: string;
-            uploadId?: string;
-            path?: string;
-            url: string | null;
-            metadata?: SanityImageMetadata;
-            source?: SanityAssetSourceData;
-          } | null;
-          media?: unknown;
-          hotspot?: SanityImageHotspot;
-          crop?: SanityImageCrop;
-          _type: "image";
-        } | null;
-      }
-    | {
-        _key: null;
-        _type: "mediaVideo";
-        _id: string;
-        caption: string | null;
-        video: {
-          asset: {
-            _id: string;
-            _type: "mux.videoAsset";
-            _createdAt: string;
-            _updatedAt: string;
-            _rev: string;
-            status?: string;
-            assetId?: string;
-            playbackId?: string;
-            filename?: string;
-            thumbTime?: number;
-            data?: MuxAssetData;
-            robotsJobs?: Array<
-              {
-                _key: string;
-              } & MuxRobotsJob
-            >;
-            robotsOutputs?: MuxRobotsOutputs;
-            robotsDirectiveRuns?: Array<
-              {
-                _key: string;
-              } & MuxRobotsDirectiveRun
-            >;
-            robotsPendingCreates?: Array<
-              {
-                _key: string;
-              } & MuxRobotsPendingCreate
-            >;
-          } | null;
-        } | null;
-      }
-    | {
         _key: string;
         asset: {
           _id: string;
@@ -1189,6 +1147,9 @@ export type PROJECT_QUERY_RESULT = {
         hotspot?: SanityImageHotspot;
         crop?: SanityImageCrop;
         _type: "image";
+      }
+    | {
+        _key: string;
       }
   > | null;
   credits?: BlockContent;
@@ -1459,6 +1420,53 @@ export type ALL_PROJECTS_QUERY_RESULT = Array<{
   _updatedAt: string;
 }>;
 
+// Source: ../web/app/sanity-api/sanity-queries.tsx
+// Variable: PAGE_QUERY
+// Query: *[_type == "page" && slug.current == $slug][0]{  ...,  seo{    	...,	metaImage{			...,	asset->{		...,		url,		extension,		mimeType	}	}  }}
+export type PAGE_QUERY_RESULT = {
+  _id: string;
+  _type: "page";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  seo: {
+    _type: "seo";
+    metaTitle?: string;
+    metaDescription?: string;
+    metaImage: {
+      asset: {
+        _id: string;
+        _type: "sanity.imageAsset";
+        _createdAt: string;
+        _updatedAt: string;
+        _rev: string;
+        originalFilename?: string;
+        label?: string;
+        title?: string;
+        description?: string;
+        altText?: string;
+        sha1hash?: string;
+        extension: string | null;
+        mimeType: string | null;
+        size?: number;
+        assetId?: string;
+        uploadId?: string;
+        path?: string;
+        url: string | null;
+        metadata?: SanityImageMetadata;
+        source?: SanityAssetSourceData;
+      } | null;
+      media?: unknown;
+      hotspot?: SanityImageHotspot;
+      crop?: SanityImageCrop;
+      _type: "image";
+    } | null;
+  } | null;
+  title?: string;
+  slug?: Slug;
+  text?: BlockContent;
+} | null;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -1468,6 +1476,7 @@ declare global {
     '*[_type == "project" && slug.current == $slug][0]{\n  ...,\n  seo{\n    \n\t...,\n\tmetaImage{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t}\n\n  },\n  media[]{\n    _key,\n    _type == "image" => {\n      \n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n    },\n    // mediaImage / mediaVideo are referenced documents: dereference them\n    _type == "reference" => {\n      ...@->{\n        _type,\n        _id,\n        caption,\n        _type == "mediaImage" => {\n          image{\n            \n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n          }\n        },\n        _type == "mediaVideo" => {\n          video{\n            asset->{\n              ...\n            }\n          }\n        }\n      }\n    }\n  },\n  "prev": *[_type == "project" && defined(slug.current) && slug.current < $slug] | order(_createdAt desc) [0] {\n    \n\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n,\n\n\n  },\n  "next": *[_type == "project" && defined(slug.current) && slug.current > $slug] | order(_createdAt asc) [0] {\n    \n\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n,\n\n\n  }\n}': PROJECT_QUERY_RESULT;
     '*[_type == "projects" ][0]{\n  ...,\n  seo{\n    \n\t...,\n\tmetaImage{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t}\n\n  },\n  "projects": *[_type == "project" && defined(slug.current)] | order(_createdAt desc){\n    \n\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n,\n\timageCover{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t},\n\t"videoCover": coalesce(videoCover, videocover){\n\t\tasset->{\n\t\t\t...\n\t\t}\n\t},\n\ttags[]->{\n\t\t...\n\t}\n\n  }\n}': PROJECTS_QUERY_RESULT;
     '*[_type == "project" && defined(slug.current)] | order(_createdAt desc){\n    seo{\n      \n\t...,\n\tmetaImage{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t}\n\n    },\n    \n\t\n\t_id,\n\t_type,\n\tslug,\n\t"title": coalesce(title, name)\n,\n\timageCover{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t},\n\t"videoCover": coalesce(videoCover, videocover){\n\t\tasset->{\n\t\t\t...\n\t\t}\n\t},\n\ttags[]->{\n\t\t...\n\t}\n,\n    _updatedAt\n}': ALL_PROJECTS_QUERY_RESULT;
+    '*[_type == "page" && slug.current == $slug][0]{\n  ...,\n  seo{\n    \n\t...,\n\tmetaImage{\n\t\t\n\t...,\n\tasset->{\n\t\t...,\n\t\turl,\n\t\textension,\n\t\tmimeType\n\t}\n\n\t}\n\n  }\n}': PAGE_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

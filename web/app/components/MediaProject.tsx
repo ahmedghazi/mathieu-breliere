@@ -27,7 +27,6 @@ const MediaProject = ({
     if (!aspectRatio) return "";
     const parts = aspectRatio.split(":");
     const [width, height] = parts.map((part) => parseInt(part));
-    console.log(width, height);
     return width > height ? "is-landscape" : "is-portrait";
   };
 

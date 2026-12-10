@@ -126,8 +126,8 @@ export default defineType({
       options: {hotspot: true},
     }),
 
-    // defineArrayMember({
-    //   type: "embed",
-    // }),
+    defineArrayMember({
+      type: 'embed',
+    }),
   ],
 })

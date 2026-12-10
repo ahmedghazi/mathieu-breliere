@@ -64,13 +64,15 @@ export default defineType({
 
     defineField({
       name: 'imageCover',
-      title: 'Image de couverture',
+      title: 'Image de couverture (visible',
+      description: 'visible sur les pages index et selected',
       type: 'image',
       group: 'editorial',
     }),
     defineField({
       name: 'videoCover',
       title: 'Video de couverture',
+      description: "visible sur les pages index et selected. Override l'image cover si renseigné",
       type: 'mux.video',
       group: 'editorial',
     }),
@@ -79,7 +81,16 @@ export default defineType({
       name: 'media',
       title: 'Media',
       type: 'array',
-      of: [{type: 'image'}, {type: 'reference', to: [{type: 'mediaVideo'}, {type: 'mediaImage'}]}],
+      description: 'visible dans la page du projet',
+      of: [
+        {type: 'image'},
+        {type: 'mux.video', title: 'Video Mux'},
+        // {
+        //   hidden: true,
+        //   type: 'reference',
+        //   to: [{type: 'mediaVideo'}, {type: 'mediaImage'}],
+        // },
+      ],
       // of: [{type: 'reference', to: [{type: 'mediaVideo'}, {type: 'mediaImage'}]}],
       group: 'editorial',
     }),

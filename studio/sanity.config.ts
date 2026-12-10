@@ -34,9 +34,6 @@ const previewURL = window.location.hostname === 'localhost' ? localURL : remoteU
 
 const plugins = [
   structureTool({structure}),
-  media(),
-  muxInput(),
-  visionTool(),
   presentationTool({
     title: 'Live preview',
     resolve: linkResolverPreview,
@@ -48,6 +45,9 @@ const plugins = [
       },
     },
   }),
+  media(),
+  muxInput(),
+  // visionTool(),
 ]
 
 export default defineConfig({

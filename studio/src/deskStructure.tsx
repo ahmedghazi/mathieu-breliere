@@ -14,6 +14,7 @@ const hiddenDocTypes = (listItem: ListItemBuilder) => {
   return ![
     'settings',
     'home',
+    'page',
     'project',
     'projects',
     'tag',
@@ -53,17 +54,19 @@ export const structure = (S: any) =>
 
       S.listItem().title('Client').schemaType('client').child(S.documentTypeList('client')),
       S.divider(),
-
-      S.listItem()
-        .title('mediaVideo')
-        .schemaType('mediaVideo')
-        .child(S.documentTypeList('mediaVideo')),
-      S.listItem()
-        .title('mediaImage')
-        .schemaType('mediaImage')
-        .child(S.documentTypeList('mediaImage')),
-
+      S.listItem().title('Pages').schemaType('page').child(S.documentTypeList('page')),
       S.divider(),
+
+      // S.listItem()
+      //   .title('mediaVideo')
+      //   .schemaType('mediaVideo')
+      //   .child(S.documentTypeList('mediaVideo')),
+      // S.listItem()
+      //   .title('mediaImage')
+      //   .schemaType('mediaImage')
+      //   .child(S.documentTypeList('mediaImage')),
+
+      // S.divider(),
 
       S.listItem()
         .title('Réglages (naviguation, couleurs, ...)')

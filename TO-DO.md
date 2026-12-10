@@ -48,3 +48,7 @@ Je regarderai le Mobile quand c’est fini sur Desktop.
 - [x] pb de fond noir ou jaune sur certaines pages
 - [x] fleche sur credits
 - [ ] maj des urls revalidate
+- [x] home lock
+- [ ] dans index et selected play max 10sec
+- [x] page texte
+- [x] slug projects comme sur le site prod (404)

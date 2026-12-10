@@ -4,6 +4,7 @@ import {
   ALL_PROJECTS_QUERY_RESULT,
   CONTENT_INFOS_QUERY_RESULT,
   HOME_QUERY_RESULT,
+  PAGE_QUERY_RESULT,
   PROJECT_QUERY_RESULT,
   PROJECTS_QUERY_RESULT,
   SETTINGS_QUERY_RESULT,
@@ -53,7 +54,8 @@ export async function getSettings(): Promise<SETTINGS_QUERY_RESULT> {
 /**
  * CONTENT INFOS
  */
-export const CONTENT_INFOS_QUERY = defineQuery(`*[_type == "infos" && _id == "infos"][0]{
+export const CONTENT_INFOS_QUERY =
+  defineQuery(`*[_type == "infos" && _id == "infos"][0]{
   ...,
   clients[]->{
     ${reference},
@@ -182,5 +184,29 @@ export async function getAllProjects(
   stega?: boolean,
 ): Promise<ALL_PROJECTS_QUERY_RESULT> {
   const { data } = await sanityFetch({ query: ALL_PROJECTS_QUERY, stega });
+  return data;
+}
+
+/**
+ * PAGES
+ */
+
+export const PAGE_QUERY =
+  defineQuery(`*[_type == "page" && slug.current == $slug][0]{
+  ...,
+  seo{
+    ${seo}
+  }
+}`);
+
+export async function getPage(
+  slug: string,
+  stega?: boolean,
+): Promise<PAGE_QUERY_RESULT> {
+  const { data } = await sanityFetch({
+    query: PAGE_QUERY,
+    params: { slug: slug },
+    stega,
+  });
   return data;
 }
